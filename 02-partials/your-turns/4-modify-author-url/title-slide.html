@@ -10,15 +10,9 @@ $endif$
    $for(by-author)$
    <div class="quarto-title-author">
       <div class="quarto-title-author-name">
-      $if(by-author.url)$
-         <a href="$by-author.url$">
-      $endif$
       $if(by-author.name.literal)$
         $by-author.name.literal$
       $endif$
-      $if(by-author.url)$
-        </a>
-      $endif$ 
       $if(by-author.orcid)$
          <a href="https://orcid.org/$by-author.orcid$">
             <!-- https://icon-sets.iconify.design/simple-icons/?icon-filter=orcid -->
@@ -39,6 +33,14 @@ $endif$
          $endfor$
       </div>
       $endif$
+      $if(by-author.url)$
+      <div class="quarto-title-author-url">  
+         <a href="https://$by-author.url$">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="16" stroke-dashoffset="16" d="M4.5 21.5h15"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.2s" values="16;0"/></path><path stroke-dasharray="16" stroke-dashoffset="16" d="M4.5 21.5v-13.5M19.5 21.5v-13.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.2s" dur="0.2s" values="16;0"/></path><path stroke-dasharray="28" stroke-dashoffset="28" d="M2 10l10 -8l10 8"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.4s" dur="0.4s" values="28;0"/></path><path stroke-dasharray="24" stroke-dashoffset="24" d="M9.5 21.5v-9h5v9"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.7s" dur="0.4s" values="24;0"/></path></g></svg>
+            $by-author.url$
+         </a>
+      </div>
+      $endif$     
       $if(by-author.email)$
       <div class="quarto-title-author-email">
          <a href="mailto:$by-author.email$">

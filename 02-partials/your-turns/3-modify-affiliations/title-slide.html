@@ -27,17 +27,18 @@ $endif$
          $endif$
       </div>
       $if(by-author.affiliations)$
-          $for(by-author.affiliations)$
-          <p class="quarto-title-affiliation">
-            $if(it.url)$
-            <a href="$it.url$">
-            $endif$
-            $it.name$
-            $if(it.url)$
-            </a>
-            $endif$
-          </p>
-          $endfor$
+         <p class="quarto-title-affiliation">
+            $for(by-author.affiliations)$
+               $if(it.url)$
+               <a href="$it.url$">
+               $endif$
+               $it.name$
+               $if(it.url)$
+               </a>
+               $endif$
+            $sep$+
+            $endfor$   
+         </p>
       $endif$
       $if(by-author.email)$
       <div class="quarto-title-author-email">
